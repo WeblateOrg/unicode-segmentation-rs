@@ -18,7 +18,7 @@ pre-commit = [
   "prek==0.6.0"
 ]
 test = [
-  "pytest-github-actions-annotate-failures==0.4.2",
+  "pytest-github-actions-annotate-failures==0.4.3",
   "pytest==9.2.0"
 ]
 
