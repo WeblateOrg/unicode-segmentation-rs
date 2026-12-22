@@ -132,7 +132,9 @@ for idx, word in unicode_segmentation_rs.split_word_bound_indices(text):
 ```python
 text = "🎉! Hello."
 print(unicode_segmentation_rs.split_sentence_bounds(text))  # ['🎉! ', 'Hello.']
-print(unicode_segmentation_rs.split_sentence_bound_indices(text))  # [(0, '🎉! '), (6, 'Hello.')]
+print(
+    unicode_segmentation_rs.split_sentence_bound_indices(text)
+)  # [(0, '🎉! '), (6, 'Hello.')]
 print(unicode_segmentation_rs.unicode_sentences(text))  # ['Hello.']
 
 text = "Hello world. How are you? I'm fine, thanks! What about you?"
