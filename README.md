@@ -130,6 +130,11 @@ for idx, word in unicode_segmentation_rs.split_word_bound_indices(text):
 ### Sentence Segmentation
 
 ```python
+text = "🎉! Hello."
+print(unicode_segmentation_rs.split_sentence_bounds(text))  # ['🎉! ', 'Hello.']
+print(unicode_segmentation_rs.split_sentence_bound_indices(text))  # [(0, '🎉! '), (6, 'Hello.')]
+print(unicode_segmentation_rs.unicode_sentences(text))  # ['Hello.']
+
 text = "Hello world. How are you? I'm fine, thanks! What about you?"
 print(f"Text: {text}")
 sentences = unicode_segmentation_rs.unicode_sentences(text)
@@ -246,9 +251,17 @@ Split a string at word boundaries with byte indices.
 
 Get Unicode words from a string (excludes punctuation and whitespace).
 
+### `split_sentence_bounds(text: str) -> list[str]`
+
+Split a string at Unicode sentence boundaries. Joining the segments reproduces the original text, including whitespace, punctuation, and emoji.
+
+### `split_sentence_bound_indices(text: str) -> list[tuple[int, str]]`
+
+Return the same segments as `split_sentence_bounds` paired with their starting UTF-8 byte offsets, not Python character indices: `(offset, segment)`.
+
 ### `unicode_sentences(text: str) -> list[str]`
 
-Split a string into sentences according to Unicode rules.
+Return only the Unicode sentences that contain at least one alphanumeric character.
 
 ### `line_breaks(text: str) -> list[tuple[int, bool]]`
 
