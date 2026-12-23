@@ -50,7 +50,22 @@ mod unicode_segmentation_rs {
         PyList::new(py, text.unicode_words())
     }
 
-    /// Split a string at word boundaries (includes punctuation and whitespace).
+    /// Split a string at sentence boundaries, preserving all text.
+    #[pyfunction]
+    fn split_sentence_bounds<'py>(py: Python<'py>, text: &str) -> PyResult<Bound<'py, PyList>> {
+        PyList::new(py, text.split_sentence_bounds())
+    }
+
+    /// Split a string at sentence boundaries with each segment's starting UTF-8 byte offset.
+    #[pyfunction]
+    fn split_sentence_bound_indices<'py>(
+        py: Python<'py>,
+        text: &str,
+    ) -> PyResult<Bound<'py, PyList>> {
+        PyList::new(py, text.split_sentence_bound_indices())
+    }
+
+    /// Get Unicode sentences containing at least one alphanumeric character.
     #[pyfunction]
     fn unicode_sentences<'py>(py: Python<'py>, text: &str) -> PyResult<Bound<'py, PyList>> {
         let mut sentences = text.unicode_sentences();
