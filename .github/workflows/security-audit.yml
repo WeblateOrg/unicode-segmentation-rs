@@ -34,7 +34,7 @@ jobs:
       with:
         persist-credentials: false
     - name: Install cargo-audit
-      uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+      uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
       with:
         fallback: none
         tool: cargo-audit@${{ env.CARGO_AUDIT_VERSION }}
