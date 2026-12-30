@@ -77,6 +77,23 @@ class TestWordSegmentation:
 class TestSentenceSegmentation:
     """Tests for sentence segmentation"""
 
+    def test_split_sentence_bounds_preserves_non_words(self):
+        text = "!!!\n🙂\nHi."
+        assert unicode_segmentation_rs.split_sentence_bounds(text) == [
+            "!!!\n",
+            "🙂\n",
+            "Hi.",
+        ]
+        assert unicode_segmentation_rs.unicode_sentences(text) == ["Hi."]
+
+    def test_split_sentence_bound_indices_utf8(self):
+        text = "!!!\n🙂\nHi."
+        assert unicode_segmentation_rs.split_sentence_bound_indices(text) == [
+            (0, "!!!\n"),
+            (4, "🙂\n"),
+            (9, "Hi."),
+        ]
+
     def test_simple_sentences(self):
         text = "Hello world. How are you?"
         result = unicode_segmentation_rs.unicode_sentences(text)
@@ -96,8 +113,9 @@ class TestSentenceSegmentation:
         assert len(result) >= 1
 
     def test_empty_string(self):
-        result = unicode_segmentation_rs.unicode_sentences("")
-        assert result == []
+        assert unicode_segmentation_rs.split_sentence_bounds("") == []
+        assert unicode_segmentation_rs.split_sentence_bound_indices("") == []
+        assert unicode_segmentation_rs.unicode_sentences("") == []
 
     def test_arabic(self):
         text = "مرحبا بك. كيف حالك؟"

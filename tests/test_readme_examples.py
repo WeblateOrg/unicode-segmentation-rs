@@ -130,6 +130,15 @@ class TestReadmeWordExamples:
 class TestReadmeSentenceExamples:
     """Tests for sentence segmentation examples section"""
 
+    def test_sentence_boundaries(self):
+        text = "🎉! Hello."
+        assert unicode_segmentation_rs.split_sentence_bounds(text) == ["🎉! ", "Hello."]
+        assert unicode_segmentation_rs.split_sentence_bound_indices(text) == [
+            (0, "🎉! "),
+            (6, "Hello."),
+        ]
+        assert unicode_segmentation_rs.unicode_sentences(text) == ["Hello."]
+
     def test_sentence_segmentation_multiple(self):
         """Test sentence segmentation with multiple sentences"""
         text = "Hello world. How are you? I'm fine, thanks! What about you?"
